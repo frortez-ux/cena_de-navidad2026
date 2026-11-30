@@ -2477,19 +2477,24 @@ code {
    VERSIÓN 1.2: BARRA DE NAVEGACIÓN, AMIGO SECRETO, GUARO & PÓLVORA Y PLANES
    ========================================================= */
 #screen-secret {
-  align-items: stretch;
+  align-items: flex-start;
   justify-content: center;
-  padding: clamp(10px, 1.8vh, 20px) clamp(10px, 2.5vw, 32px) 105px;
+  height: auto;
+  min-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(16px, 2.8vh, 28px) clamp(14px, 3vw, 36px) 140px;
 }
 
 /* Pantallas con scroll vertical natural de página (cero elementos aplastados) */
 .screen-scrollable {
   align-items: flex-start;
   justify-content: center;
+  height: auto;
   min-height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: clamp(16px, 2.8vh, 28px) clamp(14px, 3vw, 36px) 116px;
+  padding: clamp(16px, 2.8vh, 28px) clamp(14px, 3vw, 36px) 140px;
 }
 
 .page-scroll-container {
@@ -2503,6 +2508,10 @@ code {
 
 .page-scroll-container > * {
   flex-shrink: 0;
+}
+
+.ss-page-container {
+  gap: 20px;
 }
 
 /* --- Barra de navegación inferior limpia (7 pestañas compactas sin cortes) --- */
@@ -2560,31 +2569,60 @@ code {
   color: var(--oro-claro);
 }
 
-/* --- Amigo Secreto + Buzón Anónimo --- */
-.ss-shell {
-  min-height: 0;
+/* --- Amigo Secreto + Buzón Anónimo (cero scrolls internos, altura natural) --- */
+.ss-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ss-header-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
-  height: 100%;
-  padding: clamp(10px, 1.8vh, 16px) clamp(12px, 2vw, 20px);
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 10px;
-  overflow: hidden;
+}
+.ss-title {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.2;
+}
+.ss-badge {
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.ss-shell {
+  height: auto;
+  max-height: none;
+  min-width: 0;
+  padding: clamp(14px, 2.2vh, 22px) clamp(14px, 2.2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.ss-shell > * {
+  flex-shrink: 0;
 }
 
 .ss-top-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
   border-bottom: 1px solid rgba(245, 199, 107, 0.16);
-  padding-bottom: 8px;
+  padding-bottom: 12px;
 }
 .ss-rules-pill {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
   color: var(--oro-claro);
-  padding: 0.36em 0.85em;
+  padding: 0.45em 0.95em;
   border-radius: 999px;
   background: rgba(18, 60, 45, 0.42);
   border: 1px solid rgba(245, 199, 107, 0.3);
@@ -2592,41 +2630,65 @@ code {
 .ss-tabs { margin: 0; }
 
 .ss-panel {
-  min-height: 0;
+  height: auto;
+  max-height: none;
   min-width: 0;
-  height: 100%;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: 16px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.ss-panel > * {
+  flex-shrink: 0;
 }
 .ss-panel[hidden] { display: none !important; }
 
+#screen-secret .org-scroll-list {
+  flex: none;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+  gap: 8px;
+}
+
+#screen-secret .org-grid,
+#screen-secret .org-col {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
 .ss-inscripcion-grid {
-  flex: 1;
-  min-height: 0;
+  height: auto;
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-  gap: 14px;
+  gap: 18px;
+  align-items: start;
 }
 
 .ss-form {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(4, 10, 24, 0.48);
-  border: 1px solid rgba(245, 199, 107, 0.16);
-  min-height: 0;
-  overflow-y: auto;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(4, 10, 24, 0.52);
+  border: 1px solid rgba(245, 199, 107, 0.18);
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  flex-shrink: 0;
 }
 .ss-status-note {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
   color: var(--oro-claro);
-  padding: 5px 10px;
-  border-radius: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
   background: rgba(245, 199, 107, 0.1);
   border: 1px solid rgba(245, 199, 107, 0.22);
 }
@@ -2637,41 +2699,44 @@ code {
 .ss-row-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 12px;
 }
 .ss-row-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 12px;
 }
 
 .ss-enrolled-col {
-  min-height: 0;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: rgba(4, 10, 24, 0.48);
-  border: 1px solid rgba(245, 199, 107, 0.16);
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(4, 10, 24, 0.52);
+  border: 1px solid rgba(245, 199, 107, 0.18);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .ss-enrolled-item {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 9px;
+  padding: 8px 10px;
   border-radius: 10px;
   background: rgba(15, 29, 60, 0.45);
   border: 1px solid rgba(245, 199, 107, 0.14);
 }
 .ss-num {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
   background: rgba(245, 199, 107, 0.2);
   color: var(--oro-claro);
@@ -2683,52 +2748,63 @@ code {
   flex-direction: column;
 }
 .ss-en-info strong {
-  font-size: 0.78rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
 }
 .ss-en-info small {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   color: var(--texto-suave);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
-/* Etapa 3: Revelación y Sobre Dorado Interactivo */
+/* Etapa 3: Revelación y Sobre Dorado Interactivo (flujo limpio sin superposiciones) */
 .ss-reveal-grid {
-  flex: 1;
-  min-height: 0;
+  position: relative;
+  height: auto;
+  max-height: none;
+  overflow: visible;
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
-  gap: 16px;
-  align-items: center;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  gap: 20px;
+  align-items: start;
 }
 .ss-reveal-form {
-  padding: 16px 18px;
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 18px 20px;
   border-radius: 16px;
-  background: rgba(4, 10, 24, 0.52);
-  border: 1px solid rgba(245, 199, 107, 0.22);
+  background: rgba(4, 10, 24, 0.56);
+  border: 1px solid rgba(245, 199, 107, 0.24);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  flex-shrink: 0;
+  z-index: 2;
 }
 
 .ss-envelope-stage {
-  height: 100%;
-  min-height: 0;
+  position: relative;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   perspective: 900px;
+  flex-shrink: 0;
+  z-index: 1;
 }
 .golden-envelope {
   position: relative;
   width: min(500px, 100%);
   min-height: 235px;
-  max-height: 100%;
-  padding: 20px 22px;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+  padding: 22px;
   border-radius: 18px;
   background:
     radial-gradient(circle at 50% 25%, rgba(255, 244, 200, 0.22), transparent 65%),
@@ -2754,6 +2830,7 @@ code {
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
   z-index: 2;
   opacity: 0.85;
+  pointer-events: none;
 }
 .ge-seal {
   position: absolute;
@@ -2770,20 +2847,21 @@ code {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   z-index: 3;
   transition: transform 0.45s ease, opacity 0.35s ease;
+  pointer-events: none;
 }
 .ge-front-hint {
-  margin-top: 48px;
+  margin-top: 52px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   color: #fff6dc;
   z-index: 1;
 }
 .ge-ico { font-size: 2rem; }
-.ge-front-hint strong { font-family: var(--font-display); font-size: 1.1rem; }
-.ge-front-hint small { font-size: 0.76rem; opacity: 0.88; max-width: 34ch; }
+.ge-front-hint strong { font-family: var(--font-display); font-size: 1.12rem; }
+.ge-front-hint small { font-size: 0.8rem; line-height: 1.45; opacity: 0.9; max-width: 36ch; }
 
 .golden-envelope.is-opened {
   background:
@@ -2793,14 +2871,11 @@ code {
 }
 .golden-envelope.is-opened .ge-flap {
   transform: rotateX(180deg);
-  opacity: 0.15;
+  opacity: 0.12;
 }
 .golden-envelope.is-opened .ge-seal,
 .golden-envelope.is-opened .ge-front-hint {
-  opacity: 0;
-  transform: scale(0.5);
-  pointer-events: none;
-  position: absolute;
+  display: none;
 }
 
 .ge-letter {
@@ -2808,7 +2883,7 @@ code {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-align: center;
   z-index: 4;
   animation: card-in 0.55s ease both;
@@ -2824,128 +2899,138 @@ code {
 .ge-wishlist {
   width: 100%;
   text-align: left;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(4, 10, 24, 0.62);
+  background: rgba(4, 10, 24, 0.65);
   border: 1px solid rgba(245, 199, 107, 0.25);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 .ge-wishlist small {
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--oro);
 }
 .ge-ideas-list {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
   padding-left: 4px;
   list-style: none;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--texto);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 .ge-wish-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 10px;
   border-top: 1px dashed rgba(245, 199, 107, 0.2);
-  padding-top: 5px;
+  padding-top: 8px;
 }
 .ge-wish-row p {
   margin: 2px 0 0;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   color: var(--texto-suave);
+  line-height: 1.4;
 }
 
 /* Buzón Anónimo */
 .buzon-grid {
-  flex: 1;
-  min-height: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
-  gap: 14px;
+  gap: 18px;
+  align-items: start;
 }
 .buzon-ask-col,
 .buzon-feed-col {
-  min-height: 0;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(4, 10, 24, 0.5);
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(4, 10, 24, 0.52);
   border: 1px solid rgba(245, 199, 107, 0.18);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .buzon-card {
-  padding: 9px 11px;
+  padding: 11px 13px;
   border-radius: 12px;
-  background: rgba(15, 29, 60, 0.48);
+  background: rgba(15, 29, 60, 0.52);
   border: 1px solid rgba(245, 199, 107, 0.2);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 .buzon-to-badge {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--oro-claro);
   background: rgba(155, 28, 44, 0.38);
   border: 1px solid rgba(245, 199, 107, 0.3);
-  padding: 0.15em 0.65em;
+  padding: 0.18em 0.7em;
   border-radius: 999px;
 }
 .buzon-q-text {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--texto);
-  line-height: 1.35;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .buzon-replies {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding-left: 8px;
+  gap: 4px;
+  padding-left: 10px;
   border-left: 2px solid rgba(245, 199, 107, 0.3);
 }
 .buzon-reply {
-  font-size: 0.73rem;
+  font-size: 0.78rem;
   color: var(--texto-suave);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .buzon-reply strong { color: var(--oro-claro); }
 .buzon-reply-form {
   display: flex;
   gap: 6px;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 .buzon-reply-form input {
   flex: 1;
   min-width: 0;
-  border: 1px solid rgba(245, 199, 107, 0.2);
-  background: rgba(4, 10, 24, 0.65);
+  border: 1px solid rgba(245, 199, 107, 0.22);
+  background: rgba(4, 10, 24, 0.7);
   border-radius: 999px;
-  padding: 0.3em 0.75em;
-  font-size: 0.72rem;
+  padding: 0.42em 0.85em;
+  font-size: 0.8rem;
   color: var(--texto);
   outline: none;
 }
 .ss-excl-Controls {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 .ss-excl-Controls select {
   width: 100%;
   border: 1px solid rgba(245, 199, 107, 0.22);
   background: rgba(7, 16, 36, 0.85);
-  border-radius: 8px;
-  padding: 0.38em 0.6em;
-  font-size: 0.74rem;
+  border-radius: 10px;
+  padding: 0.48em 0.7em;
+  font-size: 0.8rem;
   color: var(--texto);
 }
 
@@ -3545,17 +3630,80 @@ code {
   .bell { top: -26px; }
   .media-status-list { grid-template-columns: 1fr; }
 
-  /* Hub móvil */
+  /* Hub móvil: flujo vertical limpio sin superposiciones */
+  #screen-hub {
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px 12px 152px;
+  }
+  .hub-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: auto;
+    width: 100%;
+  }
+  .hub-layout > * {
+    flex-shrink: 0;
+    position: relative;
+  }
   .hub-actions .btn-ghost-chip span { display: none; }
   .hub-actions { gap: 6px; }
-  .hub-countdown { flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-  .cd-date { align-items: center; }
+
+  .star-stage {
+    position: relative;
+    width: 100%;
+    height: 184px;
+    min-height: 184px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .star-hint {
+    bottom: 10px;
+    font-size: 1.04rem;
+    max-width: calc(100% - 24px);
+    white-space: normal;
+    text-align: center;
+  }
+  .star-relive {
+    top: 8px;
+    right: 8px;
+    bottom: auto;
+    font-size: 0.68rem;
+    padding: 0.36em 0.72em;
+  }
+
+  .hub-countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    text-align: center;
+    height: auto;
+  }
+  .cd-date { align-items: center; gap: 2px; width: 100%; }
   .cd-date .eyebrow, .cd-date-sub { display: none; }
+  .cd-date-main { font-size: 0.96rem; line-height: 1.35; display: block; }
+  .cd-boxes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 340px;
+  }
+  .cd-box { min-width: 0; width: 100%; padding: 0.45em 0.3em; }
+
   .hub-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .hub-card { padding: 10px 11px; gap: 0.5em; }
-  .hc-icon { width: 34px; height: 34px; font-size: 1.05rem; border-radius: 10px; }
-  .hc-title { font-size: 0.84rem; }
-  .hc-status { font-size: 0.68rem; }
+  .hub-card { padding: 11px 12px; gap: 0.55em; }
+  #card-guaro { grid-column: 1 / -1; }
+  .hc-icon { width: 36px; height: 36px; font-size: 1.1rem; border-radius: 10px; }
+  .hc-title { font-size: 0.86rem; }
+  .hc-status { font-size: 0.7rem; }
 
   .star-modal { max-height: calc(100dvh - 24px); overflow-y: auto; }
   .star-modal-grid { grid-template-columns: 1fr; gap: 14px; text-align: center; }
@@ -3565,6 +3713,13 @@ code {
   .nativity-frame.has-photo img { width: auto; max-width: 100%; max-height: min(42dvh, 300px); object-fit: contain; }
   .star-message { font-size: clamp(0.88rem, 2vh, 1.05rem); line-height: 1.5; padding-left: 0; }
   .star-message::before { display: none; }
+
+  /* Todas las vistas dejan margen inferior amplio para la mini barra de audio + navbar */
+  .screen:not(#screen-login):not(#screen-sky),
+  .screen-scrollable,
+  #screen-secret {
+    padding-bottom: 152px !important;
+  }
 
   /* Fase 3 móvil */
   .sub-topbar .btn-ghost-chip span { display: none; }
@@ -3599,7 +3754,7 @@ code {
   .papiro-form { padding: 10px 12px; gap: 6px; }
   .pf-row-2 { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .pf-block { gap: 3px; }
-  .pf-input, .pf-textarea { padding: 0.45em 0.7em; font-size: 0.8rem; }
+  .pf-input, .pf-textarea { padding: 0.5em 0.75em; font-size: 16px; }
   .pf-textarea { min-height: 46px; }
   .sc-lbl { display: none; }
   .star-color-btn { padding: 0.35em; }
@@ -3612,6 +3767,7 @@ code {
   .sky-menu-grid { grid-template-columns: 1fr; }
   .sky-topbar .btn-ghost-chip span { display: none; }
   .sky-tip { display: none; }
+  .sky-popover { bottom: 112px; }
 
   /* Fase 5 móvil */
   .media-org-modal { height: min(560px, calc(100dvh - 20px)); max-height: calc(100dvh - 20px); padding: 12px 14px; gap: 8px; }
@@ -3625,15 +3781,46 @@ code {
   .mo-export-desc { font-size: 0.7rem; line-height: 1.35; }
   .org-col { padding: 8px 9px; gap: 5px; }
 
-  /* Barra inferior móvil: las 7 pestañas completas a todo lo ancho sin cortarse */
-  .audio-player .ap-info,
+  /* Mini barra de audio fija justo encima de #app-navbar (nunca flota sobre tarjetas) */
   .audio-player .ap-volume { display: none; }
   .audio-player {
-    padding: 4px;
-    gap: 4px;
-    left: 10px;
+    left: 8px;
+    right: 8px;
     bottom: 64px;
+    max-width: none;
+    height: 38px;
+    padding: 4px 10px 4px 6px;
+    gap: 8px;
+    justify-content: space-between;
+    background: rgba(8, 13, 26, 0.94);
+    border: 1px solid rgba(245, 199, 107, 0.34);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    z-index: 41;
   }
+  .audio-player .ap-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.78rem;
+  }
+  .audio-player .ap-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .audio-player .ap-track {
+    max-width: none;
+    flex: 1;
+    font-size: 0.72rem;
+  }
+  .audio-player .ap-status {
+    font-size: 0.62rem;
+    flex-shrink: 0;
+  }
+
   .app-navbar {
     left: 8px;
     right: 8px;
@@ -3663,20 +3850,164 @@ code {
     padding: 18px 16px;
   }
   .page-scroll-container {
-    gap: 24px;
+    gap: 20px;
   }
   .screen-scrollable {
-    padding: 14px 12px 124px;
+    padding: 14px 12px 152px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Amigo Secreto y Buzón Anónimo 100% mobile-first: 0 scroll interno, 1 columna cómoda */
+  #screen-secret {
+    padding: 12px 12px 152px !important;
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+  .ss-page-container {
+    gap: 16px;
+  }
+
+  .ss-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .ss-header-main {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .ss-header .ss-back-btn {
+    padding: 0.45em 0.78em;
+    flex-shrink: 0;
+  }
+  .ss-header .ss-back-btn span {
+    display: none;
+  }
+  .ss-title {
+    font-size: 1.22rem;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  .ss-badge {
+    align-self: flex-start;
+    font-size: 0.78rem;
+    padding: 0.42em 0.9em;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .ss-shell {
+    padding: 14px;
+    gap: 16px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .ss-top-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .ss-rules-pill {
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+  .ss-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .ss-tabs .tab {
+    justify-content: center;
+    padding: 0.58em 0.5em;
+    font-size: 0.78rem;
   }
 
   .ss-inscripcion-grid,
-  .ss-reveal-grid,
-  .buzon-grid {
-    grid-template-columns: minmax(0, 1fr);
-    overflow-y: auto;
-    gap: 10px;
+  .ss-row-2,
+  .ss-row-3,
+  .ge-wish-row,
+  .buzon-grid,
+  #ss-admin-content.org-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
   }
-  .ss-row-3 { grid-template-columns: 1fr; }
+
+  /* 2. Revelación: flujo vertical estricto, el sobre jamás tapa el PIN ni el botón */
+  .ss-reveal-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    align-items: stretch;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .ss-reveal-form,
+  .ss-envelope-stage {
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .golden-envelope {
+    width: 100%;
+    min-height: 220px;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 20px 16px;
+  }
+
+  .ss-form,
+  .ss-enrolled-col,
+  .ss-reveal-form,
+  .buzon-ask-col,
+  .buzon-feed-col,
+  #screen-secret .org-col {
+    padding: 14px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* Inputs y selects a 16px para evitar zoom forzado en iOS / Android */
+  #screen-secret input,
+  #screen-secret select,
+  #screen-secret textarea,
+  .planes-composer input,
+  .planes-composer textarea,
+  .polvora-add-row input[type="text"],
+  #login-form input {
+    font-size: 16px;
+    min-height: 44px;
+    padding: 0.62em 0.85em;
+  }
+  #screen-secret textarea {
+    min-height: 84px;
+  }
+  .org-pass-row {
+    flex-direction: column;
+  }
+  .org-pass-row button {
+    width: 100%;
+  }
 }
 
 @media (max-width: 600px) {
@@ -3686,7 +4017,7 @@ code {
     gap: 8px;
   }
   .mo-export-desc { display: none; }
-  .org-grid {
+  #modal-media .org-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     gap: 6px;
@@ -3704,9 +4035,7 @@ code {
   .hub-counter-label { display: none; }
   .hub-counter { padding: 0.4em 0.7em; }
   .hub-hello-eyebrow { display: none; }
-  .star-relive { top: 8px; right: 8px; bottom: auto; }
   .loc-btn { font-size: 0.74rem; padding: 0.7em 0.4em; }
-  .ap-track { max-width: 120px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4093,18 +4422,17 @@ code {
     </section>
 
     <!-- ============ PANTALLA 9: AMIGO SECRETO + BUZÓN ANÓNIMO (v1.2) ============ -->
-    <section id="screen-secret" class="screen" aria-label="Amigo Secreto y Buzón Anónimo">
-      <div class="subscreen-layout">
-        <header class="sub-topbar glass-card">
-          <button class="btn-ghost-chip" type="button" data-go-hub>← <span>Hub</span></button>
-          <div class="sub-heading">
-            <h2 class="sub-title">🎁 Amigo Secreto &amp; Buzón Anónimo</h2>
-            <span class="sub-sub">Presupuesto mínimo: C$500 o $15 USD (sin límite máximo) · Entrega: 18 de diciembre</span>
+    <section id="screen-secret" class="screen screen-scrollable" aria-label="Amigo Secreto y Buzón Anónimo">
+      <div class="page-scroll-container ss-page-container">
+        <header class="sub-topbar solid-card ss-header">
+          <div class="ss-header-main">
+            <button class="btn-ghost-chip ss-back-btn" type="button" data-go-hub aria-label="Volver al Hub">← <span>Hub</span></button>
+            <h2 class="sub-title ss-title">🎁 Amigo Secreto</h2>
           </div>
-          <span id="ss-count-badge" class="hub-counter">🎁 0 inscritos</span>
+          <span id="ss-count-badge" class="hub-counter ss-badge">🎁 0 inscritos · Inscripciones abiertas</span>
         </header>
 
-        <div class="ss-shell glass-card">
+        <div class="ss-shell solid-card">
           <div class="ss-top-strip">
             <div class="ss-rules-pill">
               <span>🎄 <strong>Reglas:</strong> Mínimo <strong>C$500 o $15 USD</strong> (sin límite máximo) · Entrega: <strong>18 de diciembre</strong></span>
@@ -4206,7 +4534,7 @@ code {
                   <div class="ge-front-hint">
                     <span class="ge-ico">✉️</span>
                     <strong>Sobre Dorado Sellado</strong>
-                    <small>Ingresa tu PIN a la izquierda para romper el sello y revelar a tu Amigo Secreto.</small>
+                    <small>Selecciona tu nombre e ingresa tu PIN de 4 dígitos arriba para romper el sello y revelar a tu Amigo Secreto.</small>
                   </div>
 
                   <div id="ss-reveal-result" class="ge-letter" hidden>
@@ -4910,7 +5238,7 @@ code {
 /*__EMBEDDED_MEDIA_START__*/
 window.EMBEDDED_MEDIA = null;
 /*__EMBEDDED_MEDIA_END__*/
-window.STATIC_MEDIA_MANIFEST = {"version":"1.2","generatedAt":"2026-11-30T04:25:18.994Z","portada":"fotos/portada/WhatsApp%20Image%202026-11-18%20at%209.40.15%20PM.jpeg","belen":"fotos/belen/vol2-num3-2022-01.jpg","audio":["audio/Gloria%20in%20Excelsis%20Deo%20(Angels%20We%20Have%20Heard%20on%20High)%20(Arr.%20W.%20Schumann)%20(Live).mp3","audio/The%20Gesualdo%20Six%20Veni%2C%20Veni%20Emmanuel%20arr.%20Lawson.mp3","audio/The%20Ronettes%20-%20Sleigh%20Ride%20(Official%20Music%20Video).mp3"],"media":{"fotoGrupal":["fotos/foto_grupal.jpg","./foto_grupal.jpg","fotos/portada/WhatsApp%20Image%202026-11-18%20at%209.40.15%20PM.jpeg"],"fotoNacimiento":["fotos/belen/vol2-num3-2022-01.jpg","fotos/foto_nacimiento.jpg","./foto_nacimiento.jpg"],"musica1":["audio/The%20Ronettes%20-%20Sleigh%20Ride%20(Official%20Music%20Video).mp3","audio/Nat%20King%20Cole%20-%20The%20Christmas%20Song%20(Merry%20Christmas%20To%20You).mp3","audio/musica_1.mp3","./musica_1.mp3"],"musica2":["audio/Gloria%20in%20Excelsis%20Deo%20(Angels%20We%20Have%20Heard%20on%20High)%20(Arr.%20W.%20Schumann)%20(Live).mp3","audio/musica_2.mp3","./musica_2.mp3"],"musica3":["audio/The%20Gesualdo%20Six%20Veni%2C%20Veni%20Emmanuel%20arr.%20Lawson.mp3","audio/musica_3.mp3","./musica_3.mp3"]},"esferas":["fotos/esferas/2024.jpeg","fotos/esferas/345678.jpeg","fotos/esferas/34rwf.jpeg","fotos/esferas/4edfg.jpeg","fotos/esferas/66ggh.jpeg","fotos/esferas/7543.jpeg","fotos/esferas/788.jpeg","fotos/esferas/82rj.jpeg","fotos/esferas/92992.jpeg","fotos/esferas/987654.jpeg","fotos/esferas/alex.jpeg","fotos/esferas/camila%20.jpeg","fotos/esferas/camila.jpeg","fotos/esferas/cochonadas%202024.jpeg","fotos/esferas/cochonadas.jpeg","fotos/esferas/dvdv.jpeg","fotos/esferas/efgw.jpeg","fotos/esferas/fe3wd.jpeg","fotos/esferas/gddgdgge.jpeg","fotos/esferas/gfe33.jpeg","fotos/esferas/gggrggds.jpeg","fotos/esferas/ghgesaa.jpeg","fotos/esferas/grgdzvht.jpeg","fotos/esferas/grupal%202024.jpeg","fotos/esferas/hoffman.jpeg","fotos/esferas/hygh.jpeg","fotos/esferas/ian.jpeg","fotos/esferas/iuytr.jpeg","fotos/esferas/jj.jpeg","fotos/esferas/keneth.jpeg","fotos/esferas/kkk.jpeg","fotos/esferas/mas%20pchopnas.jpeg","fotos/esferas/meeting.jpeg","fotos/esferas/melany.jpeg","fotos/esferas/n2i.jpeg","fotos/esferas/nicolde.jpeg","fotos/esferas/rdhjy.jpeg","fotos/esferas/tree.jpeg","fotos/esferas/ueb3dw.jpeg","fotos/esferas/WhatsApp%20Image%202026-11-18%20at%2011.01.58%20PM.jpeg","fotos/esferas/WhatsApp%20Image%202026-11-18%20at%2011.02.04%20PM.jpeg","fotos/esferas/wjww.jpeg","fotos/esferas/yvy.jpeg"],"guaro":["fotos/guaro/ee32af43-d4da-4003-b27d-457245947fe7.webp"],"polvora":["fotos/polvora/images.jpg"]};
+window.STATIC_MEDIA_MANIFEST = {"version":"1.2","generatedAt":"2026-11-30T04:59:43.286Z","portada":"fotos/portada/WhatsApp%20Image%202026-11-18%20at%209.40.15%20PM.jpeg","belen":"fotos/belen/vol2-num3-2022-01.jpg","audio":["audio/Gloria%20in%20Excelsis%20Deo%20(Angels%20We%20Have%20Heard%20on%20High)%20(Arr.%20W.%20Schumann)%20(Live).mp3","audio/The%20Gesualdo%20Six%20Veni%2C%20Veni%20Emmanuel%20arr.%20Lawson.mp3","audio/The%20Ronettes%20-%20Sleigh%20Ride%20(Official%20Music%20Video).mp3"],"media":{"fotoGrupal":["fotos/foto_grupal.jpg","./foto_grupal.jpg","fotos/portada/WhatsApp%20Image%202026-11-18%20at%209.40.15%20PM.jpeg"],"fotoNacimiento":["fotos/belen/vol2-num3-2022-01.jpg","fotos/foto_nacimiento.jpg","./foto_nacimiento.jpg"],"musica1":["audio/The%20Ronettes%20-%20Sleigh%20Ride%20(Official%20Music%20Video).mp3","audio/Nat%20King%20Cole%20-%20The%20Christmas%20Song%20(Merry%20Christmas%20To%20You).mp3","audio/musica_1.mp3","./musica_1.mp3"],"musica2":["audio/Gloria%20in%20Excelsis%20Deo%20(Angels%20We%20Have%20Heard%20on%20High)%20(Arr.%20W.%20Schumann)%20(Live).mp3","audio/musica_2.mp3","./musica_2.mp3"],"musica3":["audio/The%20Gesualdo%20Six%20Veni%2C%20Veni%20Emmanuel%20arr.%20Lawson.mp3","audio/musica_3.mp3","./musica_3.mp3"]},"esferas":["fotos/esferas/2024.jpeg","fotos/esferas/345678.jpeg","fotos/esferas/34rwf.jpeg","fotos/esferas/4edfg.jpeg","fotos/esferas/66ggh.jpeg","fotos/esferas/7543.jpeg","fotos/esferas/788.jpeg","fotos/esferas/82rj.jpeg","fotos/esferas/92992.jpeg","fotos/esferas/987654.jpeg","fotos/esferas/alex.jpeg","fotos/esferas/camila%20.jpeg","fotos/esferas/camila.jpeg","fotos/esferas/cochonadas%202024.jpeg","fotos/esferas/cochonadas.jpeg","fotos/esferas/dvdv.jpeg","fotos/esferas/efgw.jpeg","fotos/esferas/fe3wd.jpeg","fotos/esferas/gddgdgge.jpeg","fotos/esferas/gfe33.jpeg","fotos/esferas/gggrggds.jpeg","fotos/esferas/ghgesaa.jpeg","fotos/esferas/grgdzvht.jpeg","fotos/esferas/grupal%202024.jpeg","fotos/esferas/hoffman.jpeg","fotos/esferas/hygh.jpeg","fotos/esferas/ian.jpeg","fotos/esferas/iuytr.jpeg","fotos/esferas/jj.jpeg","fotos/esferas/keneth.jpeg","fotos/esferas/kkk.jpeg","fotos/esferas/mas%20pchopnas.jpeg","fotos/esferas/meeting.jpeg","fotos/esferas/melany.jpeg","fotos/esferas/n2i.jpeg","fotos/esferas/nicolde.jpeg","fotos/esferas/rdhjy.jpeg","fotos/esferas/tree.jpeg","fotos/esferas/ueb3dw.jpeg","fotos/esferas/WhatsApp%20Image%202026-11-18%20at%2011.01.58%20PM.jpeg","fotos/esferas/WhatsApp%20Image%202026-11-18%20at%2011.02.04%20PM.jpeg","fotos/esferas/wjww.jpeg","fotos/esferas/yvy.jpeg"],"guaro":["fotos/guaro/ee32af43-d4da-4003-b27d-457245947fe7.webp"],"polvora":["fotos/polvora/images.jpg"]};
 
 /* ==================== js/state.js ==================== */
 /* =========================================================
@@ -5956,9 +6284,10 @@ window.STATIC_MEDIA_MANIFEST = {"version":"1.2","generatedAt":"2026-11-30T04:25:
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
   function computeGeometry() {
-    geo.S = Math.min(H, W * 0.55);
+    var isMobile = W < 768;
+    geo.S = isMobile ? Math.min(H * 0.86, W * 0.52) : Math.min(H, W * 0.55);
     geo.cx = W / 2;
-    geo.cy = H * 0.48;
+    geo.cy = isMobile ? H * 0.41 : H * 0.48;
     geo.starR = geo.S * 0.17;
 
     if (hitBtn) {
@@ -9930,6 +10259,11 @@ window.STATIC_MEDIA_MANIFEST = {"version":"1.2","generatedAt":"2026-11-30T04:25:
       var resBox = $('ss-reveal-result');
       if (resBox) resBox.hidden = false;
       $('ss-reveal-pin').value = '';
+      if (envCard && envCard.scrollIntoView) {
+        setTimeout(function () {
+          envCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 120);
+      }
     });
   }
 
