@@ -1,0 +1,90 @@
+{
+    "version":  "1.2",
+    "generatedAt":  "2026-11-30T04:25:18.994Z",
+    "portada":  "fotos/portada/WhatsApp%20Image%202026-11-18%20at%209.40.15%20PM.jpeg",
+    "belen":  "fotos/belen/vol2-num3-2022-01.jpg",
+    "audio":  [
+                  "audio/Gloria%20in%20Excelsis%20Deo%20(Angels%20We%20Have%20Heard%20on%20High)%20(Arr.%20W.%20Schumann)%20(Live).mp3",
+                  "audio/The%20Gesualdo%20Six%20Veni%2C%20Veni%20Emmanuel%20arr.%20Lawson.mp3",
+                  "audio/The%20Ronettes%20-%20Sleigh%20Ride%20(Official%20Music%20Video).mp3"
+              ],
+    "media":  {
+                  "fotoGrupal":  [
+                                     "fotos/foto_grupal.jpg",
+                                     "./foto_grupal.jpg",
+                                     "fotos/portada/WhatsApp%20Image%202026-11-18%20at%209.40.15%20PM.jpeg"
+                                 ],
+                  "fotoNacimiento":  [
+                                         "fotos/belen/vol2-num3-2022-01.jpg",
+                                         "fotos/foto_nacimiento.jpg",
+                                         "./foto_nacimiento.jpg"
+                                     ],
+                  "musica1":  [
+                                  "audio/The%20Ronettes%20-%20Sleigh%20Ride%20(Official%20Music%20Video).mp3",
+                                  "audio/Nat%20King%20Cole%20-%20The%20Christmas%20Song%20(Merry%20Christmas%20To%20You).mp3",
+                                  "audio/musica_1.mp3",
+                                  "./musica_1.mp3"
+                              ],
+                  "musica2":  [
+                                  "audio/Gloria%20in%20Excelsis%20Deo%20(Angels%20We%20Have%20Heard%20on%20High)%20(Arr.%20W.%20Schumann)%20(Live).mp3",
+                                  "audio/musica_2.mp3",
+                                  "./musica_2.mp3"
+                              ],
+                  "musica3":  [
+                                  "audio/The%20Gesualdo%20Six%20Veni%2C%20Veni%20Emmanuel%20arr.%20Lawson.mp3",
+                                  "audio/musica_3.mp3",
+                                  "./musica_3.mp3"
+                              ]
+              },
+    "esferas":  [
+                    "fotos/esferas/2024.jpeg",
+                    "fotos/esferas/345678.jpeg",
+                    "fotos/esferas/34rwf.jpeg",
+                    "fotos/esferas/4edfg.jpeg",
+                    "fotos/esferas/66ggh.jpeg",
+                    "fotos/esferas/7543.jpeg",
+                    "fotos/esferas/788.jpeg",
+                    "fotos/esferas/82rj.jpeg",
+                    "fotos/esferas/92992.jpeg",
+                    "fotos/esferas/987654.jpeg",
+                    "fotos/esferas/alex.jpeg",
+                    "fotos/esferas/camila%20.jpeg",
+                    "fotos/esferas/camila.jpeg",
+                    "fotos/esferas/cochonadas%202024.jpeg",
+                    "fotos/esferas/cochonadas.jpeg",
+                    "fotos/esferas/dvdv.jpeg",
+                    "fotos/esferas/efgw.jpeg",
+                    "fotos/esferas/fe3wd.jpeg",
+                    "fotos/esferas/gddgdgge.jpeg",
+                    "fotos/esferas/gfe33.jpeg",
+                    "fotos/esferas/gggrggds.jpeg",
+                    "fotos/esferas/ghgesaa.jpeg",
+                    "fotos/esferas/grgdzvht.jpeg",
+                    "fotos/esferas/grupal%202024.jpeg",
+                    "fotos/esferas/hoffman.jpeg",
+                    "fotos/esferas/hygh.jpeg",
+                    "fotos/esferas/ian.jpeg",
+                    "fotos/esferas/iuytr.jpeg",
+                    "fotos/esferas/jj.jpeg",
+                    "fotos/esferas/keneth.jpeg",
+                    "fotos/esferas/kkk.jpeg",
+                    "fotos/esferas/mas%20pchopnas.jpeg",
+                    "fotos/esferas/meeting.jpeg",
+                    "fotos/esferas/melany.jpeg",
+                    "fotos/esferas/n2i.jpeg",
+                    "fotos/esferas/nicolde.jpeg",
+                    "fotos/esferas/rdhjy.jpeg",
+                    "fotos/esferas/tree.jpeg",
+                    "fotos/esferas/ueb3dw.jpeg",
+                    "fotos/esferas/WhatsApp%20Image%202026-11-18%20at%2011.01.58%20PM.jpeg",
+                    "fotos/esferas/WhatsApp%20Image%202026-11-18%20at%2011.02.04%20PM.jpeg",
+                    "fotos/esferas/wjww.jpeg",
+                    "fotos/esferas/yvy.jpeg"
+                ],
+    "guaro":  [
+                  "fotos/guaro/ee32af43-d4da-4003-b27d-457245947fe7.webp"
+              ],
+    "polvora":  [
+                    "fotos/polvora/images.jpg"
+                ]
+}
